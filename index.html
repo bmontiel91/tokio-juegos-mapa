@@ -42,6 +42,7 @@
 <div class="legend">
   <span><i class="dot" style="background:#7cc4ff"></i>Usado (1 Surugaya · 2 Book Off · 3 Mandarake)</span>
   <span><i class="dot" style="background:#ffcc33"></i>Nuevo (4 Sofmap · 5 Yodobashi)</span>
+  <span>Toca “Todas” para ver Mandarake (Nakano)</span>
 </div>
 
 <div class="wrap" id="cards"></div>
@@ -108,12 +109,12 @@ stores.forEach(s => {
       href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lon}">Cómo llegar</a></div>`);
   m.bindTooltip(s.name, {direction:"top", offset:[0,-10]});
 });
-map.setView([35.7006,139.7722], 16);
+map.setView([35.7038,139.7724], 15);
 const Ctl = L.Control.extend({options:{position:"topleft"},
   onAdd(){const d=L.DomUtil.create("div","leaflet-bar");
     d.innerHTML='<a href="#" title="Akihabara" style="font:600 12px/26px sans-serif;padding:0 8px;display:block;text-decoration:none;color:#111">Akihabara</a>'+
                 '<a href="#" title="Todas" style="font:600 12px/26px sans-serif;padding:0 8px;display:block;text-decoration:none;color:#111;border-top:1px solid #ccc">Todas</a>';
-    d.children[0].onclick=e=>{e.preventDefault();map.setView([35.7006,139.7722],16);};
+    d.children[0].onclick=e=>{e.preventDefault();map.setView([35.7038,139.7724],15);};
     d.children[1].onclick=e=>{e.preventDefault();map.fitBounds(stores.map(s=>[s.lat,s.lon]),{padding:[40,40]});};
     return d;}});
 map.addControl(new Ctl());
