@@ -40,8 +40,8 @@
 
 <div id="map"></div>
 <div class="legend">
-  <span><i class="dot" style="background:#7cc4ff"></i>Usado</span>
-  <span><i class="dot" style="background:#ffcc33"></i>Nuevo</span>
+  <span><i class="dot" style="background:#7cc4ff"></i>Usado (1 Surugaya · 2 Book Off · 3 Mandarake)</span>
+  <span><i class="dot" style="background:#ffcc33"></i>Nuevo (4 Sofmap · 5 Yodobashi)</span>
 </div>
 
 <div class="wrap" id="cards"></div>
@@ -97,8 +97,10 @@ stores.forEach(s => {
     return `<div style="display:flex;justify-content:space-between;gap:12px">
       <span>${g.title}</span><span style="white-space:nowrap">${parts.join(" · ") || "—"}</span></div>`;
   }).join("");
-  const m = L.circleMarker([s.lat, s.lon], {radius:11, color:"#0f1115", weight:2,
-    fillColor: s.kind==="used" ? "#7cc4ff" : "#ffcc33", fillOpacity:1}).addTo(map);
+  const num = stores.indexOf(s)+1;
+  const icon = L.divIcon({className:"", iconSize:[30,30], iconAnchor:[15,15],
+    html:`<div style="width:30px;height:30px;border-radius:50%;background:${s.kind==="used"?"#7cc4ff":"#ffcc33"};color:#0f1115;font:700 14px/30px -apple-system,sans-serif;text-align:center;border:3px solid #0f1115;box-shadow:0 0 0 1px #7b8494">${num}</div>`});
+  const m = L.marker([s.lat, s.lon], {icon}).addTo(map);
   m.bindPopup(`<b>${s.name}</b><br><span style="color:#666">${s.addr}</span>
     <div style="margin:8px 0 4px">${rows}</div>
     <div style="color:#666;font-size:12px">${s.note}</div>
@@ -106,7 +108,15 @@ stores.forEach(s => {
       href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lon}">Cómo llegar</a></div>`);
   m.bindTooltip(s.name, {direction:"top", offset:[0,-10]});
 });
-map.fitBounds(stores.map(s => [s.lat, s.lon]), {padding:[30,30]});
+map.setView([35.7006,139.7722], 16);
+const Ctl = L.Control.extend({options:{position:"topleft"},
+  onAdd(){const d=L.DomUtil.create("div","leaflet-bar");
+    d.innerHTML='<a href="#" title="Akihabara" style="font:600 12px/26px sans-serif;padding:0 8px;display:block;text-decoration:none;color:#111">Akihabara</a>'+
+                '<a href="#" title="Todas" style="font:600 12px/26px sans-serif;padding:0 8px;display:block;text-decoration:none;color:#111;border-top:1px solid #ccc">Todas</a>';
+    d.children[0].onclick=e=>{e.preventDefault();map.setView([35.7006,139.7722],16);};
+    d.children[1].onclick=e=>{e.preventDefault();map.fitBounds(stores.map(s=>[s.lat,s.lon]),{padding:[40,40]});};
+    return d;}});
+map.addControl(new Ctl());
 
 const cards = document.getElementById("cards");
 games.forEach(g => {
